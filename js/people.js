@@ -54,7 +54,7 @@ const Town = (() => {
   const skyline = () => { let r = 11, x = -10, out = '', win = ''; const next = () => (r = r * 48271 % 2147483647) / 2147483647; next(); while (x < 1610) { const w = 58 + next() * 74, h = 70 + next() * 190 * (.45 + .55 * Math.sin((x + 200) / 330) ** 2); out += `<path d="M${x | 0} 300V${300 - h | 0}h${w | 0}V300Z"/>`; if (next() > .7) out += `<path d="M${x + w / 2 - 2 | 0} ${300 - h | 0}v-26h4v26Z"/>`; for (let a = x + 12; a < x + w - 14; a += 17) for (let c = 300 - h + 14; c < 286; c += 22) if (next() > .62) win += `<path d="M${a | 0} ${c | 0}h7v10h-7Z"/>`; x += w + (next() > .6 ? 10 : 0); } return `<svg class="city" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="blocks">${out}</g><g class="wins">${win}</g></svg>`; };
   const stars = () => { let r = 5, s = ''; const next = () => (r = r * 48271 % 2147483647) / 2147483647; for (let i = 0; i < 54; i++) s += `<circle cx="${(next() * 1600).toFixed(0)}" cy="${(next() * 520).toFixed(0)}" r="${(1.2 + next() * 1.8).toFixed(1)}"/>`; return `<svg class="stars" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${s}</svg>`; };
 
-  return {INK, SKIN, LINES, LOOKS, SID, CARD, HAIR, text, body, puppet, stall, ticketNo, waving, climber, face, skyline, stars, limb};
+  return {INK, SKIN, LINES, LOOKS, SID, CARD, HAIR, FACE, text, body, puppet, stall, ticketNo, waving, climber, face, skyline, stars, limb};
 })();
 
 /* small helpers that every screen uses */
